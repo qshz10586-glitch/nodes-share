@@ -1,0 +1,78 @@
+# 美国节点 x5 实测 2026-12-12 14:05
+# 🇺🇸US_253|697KB/s|K001-260618 [75ef7147b56f] : 3095 KB/s
+# 🇺🇸US_507|825KB/s [518e0351a46f] : 917 KB/s
+# [freeSub#142] D🔴🇺🇸hos[🤖💬🎵🎮]_dokng.com_39fdf616 : 426 KB/s
+# 🇺🇸US_83|797KB/s|P002-260618 [66ebf6ae1341] : 400 KB/s
+# 🇺🇸US_79|829KB/s|P002-260618 [3fb4f934a2bc] : 205 KB/s
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+proxies:
+- name: 🇺🇸US_253|697KB/s|K001-260618 [75ef7147b56f]
+  type: http
+  server: 38.95.111.226
+  port: 9443
+  password: None
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: 🇺🇸US_507|825KB/s [518e0351a46f]
+  type: http
+  server: 138.199.35.203
+  port: 9002
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[freeSub#142] D🔴🇺🇸hos[🤖💬🎵🎮]_dokng.com_39fdf616'
+  type: http
+  server: 138.199.35.206
+  port: 9002
+  password: None
+  tls: true
+  sni: 138.199.35.206
+  skip-cert-verify: true
+- name: 🇺🇸US_83|797KB/s|P002-260618 [66ebf6ae1341]
+  type: http
+  server: 138.199.35.210
+  port: 9002
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: 🇺🇸US_79|829KB/s|P002-260618 [3fb4f934a2bc]
+  type: http
+  server: 138.199.35.208
+  port: 9002
+  password: None
+  tls: true
+  skip-cert-verify: true
+  udp: true
+proxy-groups:
+- name: PROXY
+  type: select
+  proxies:
+  - 🇺🇸US_253|697KB/s|K001-260618 [75ef7147b56f]
+  - 🇺🇸US_507|825KB/s [518e0351a46f]
+  - '[freeSub#142] D🔴🇺🇸hos[🤖💬🎵🎮]_dokng.com_39fdf616'
+  - 🇺🇸US_83|797KB/s|P002-260618 [66ebf6ae1341]
+  - 🇺🇸US_79|829KB/s|P002-260618 [3fb4f934a2bc]
+rules:
+- MATCH,PROXY
